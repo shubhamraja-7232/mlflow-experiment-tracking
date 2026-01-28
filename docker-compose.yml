@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  mlflow:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow:/app/mlflow
+      - db_data:/db
+    command: >
+      mlflow server --backend-store-uri sqlite:///db/mlflow.db --default-artifact-root /app/mlflow/mlruns --host 0.0.0.0
+
+volumes:
+  db_data:
